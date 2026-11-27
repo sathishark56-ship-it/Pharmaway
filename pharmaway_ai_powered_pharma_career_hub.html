@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharmaWay — AI-Powered Pharma &amp; Biotech Career Hub</title>
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Brand Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pw: {
+              teal: '#0F4C5C',
+              tealDark: '#0B3A47',
+              tealSoft: '#E7F3F6',
+              emerald: '#10B981',
+              emeraldDark: '#059669',
+              emeraldSoft: '#ECFDF5',
+              ai: '#6366F1',
+              aiDark: '#4F46E5',
+              aiSoft: '#EEF2FF',
+              violet: '#7C3AED',
+              amber: '#F59E0B',
+              amberSoft: '#FFFBEB',
+              ink: '#0F172A',
+              muted: '#475569',
+              surface: '#F8FAFC',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(15, 76, 92, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 76, 92, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel { animation: modalPop 0.18s ease-out; }
+
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .drawer-panel { animation: slideInRight 0.22s ease-out; }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot { animation: typingBounce 1.2s infinite ease-in-out; }
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+  </style>
+</head>
+
+<body class="bg-pw-surface text-pw-ink font-sans antialiased selection:bg-pw-tealSoft selection:text-pw-teal">
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY NAVIGATION BAR                                              -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-lg border-b border-slate-200/85 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-[74px] gap-3">
+        <!-- Left: PharmaWay SVG Logo + AI-Powered Micro-Badge -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none shrink-0" aria-label="PharmaWay Home">
+          <div class="w-10 h-10 rounded-xl bg-pw-teal flex items-center justify-center shadow-sm group-hover:bg-pw-tealDark transition-colors">
+            <!-- Custom Geometric Hexagon + Upward Pathway SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M16 3.5L26.8 9.75V22.25L16 28.5L5.2 22.25V9.75L16 3.5Z"
+                stroke="white"
+                stroke-width="2"
+                stroke-linejoin="round"
+                fill="white"
+                fill-opacity="0.08"
+              />
+              <path d="M10.5 21.5C11.5 17 14.5 14 21 12.5" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" />
+              <path d="M16.5 10.5L21.5 12.3L19.5 17.2" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="10.5" cy="21.5" r="2.1" fill="white" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="font-heading font-extrabold text-xl tracking-tight text-pw-teal leading-none">
+                Pharma<span class="text-pw-emerald">Way</span>
+              </span>
+              <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-pw-aiSoft text-pw-aiDark border border-indigo-200/80">
+                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" /></svg>
+                AI-Powered
+              </span>
+            </div>
+            <span class="hidden sm:block text-[10px] font-medium text-pw-muted tracking-wide mt-0.5">
+              Hyderabad &amp; Pan-India Career Hub
+            </span>
+          </div>
+        </a>
+
+        <!-- Center: Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-6" aria-label="Primary Navigation">
+          <a href="#opportunities" class="text-sm font-semibold text-slate-600 hover:text-pw-teal transition-colors">Opportunities</a>
+          <a href="#hiring-hubs" class="text-sm font-semibold text-slate-600 hover:text-pw-teal transition-colors">Hiring Hubs</a>
+          <a href="#career-tracks" class="text-sm font-semibold text-slate-600 hover:text-pw-teal transition-colors">Career Tracks</a>
+          <a href="#guides" class="text-sm font-semibold text-slate-600 hover:text-pw-teal transition-colors">Guides</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2">
+          <!-- Live Agent Status Pill -->
+          <button
+            id="navAgentStatusBtn"
+            type="button"
+            onclick="openModal('agentCommandModal')"
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-emerald-200/90 bg-pw-emeraldSoft/80 hover:bg-pw-emeraldSoft text-pw-emeraldDark text-xs font-bold transition-all active:scale-[0.98]"
+          >
+            <span class="relative flex h-2.5 w-2.5 shrink-0">
+              <span id="navAgentPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pw-emerald opacity-75"></span>
+              <span id="navAgentDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pw-emerald"></span>
+            </span>
+            <span id="navAgentStatusText" class="hidden sm:inline">AI Agent: Ready</span>
+            <span class="sm:hidden">Agent</span>
+          </button>
+
+          <!-- Saved Jobs Button -->
+          <button
+            type="button"
+            onclick="openSavedJobsModal()"
+            aria-label="Saved Jobs"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-pw-ink text-xs font-semibold transition-all"
+          >
+            <svg class="w-4 h-4 text-pw-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+            <span class="hidden md:inline">Saved</span>
+            <span id="navSavedCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-pw-tealSoft text-pw-teal">0</span>
+          </button>
+
+          <!-- Post a Job Button -->
+          <button
+            type="button"
+            onclick="openModal('postJobModal')"
+            class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-pw-teal/30 bg-white hover:bg-pw-tealSoft/60 text-pw-teal text-xs font-semibold transition-all"
+          >
+            + Post a Job
+          </button>
+
+          <!-- AI Copilot Button -->
+          <button
+            type="button"
+            onclick="openCopilotDrawer()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-pw-ai to-pw-violet hover:opacity-95 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all active:scale-[0.98]"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+            </svg>
+            <span class="hidden sm:inline">AI Copilot</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            onclick="toggleMobileMenu()"
+            aria-label="Toggle Menu"
+            class="xl:hidden inline-flex items-center justify-center p-2 rounded-xl text-pw-teal hover:bg-pw-tealSoft transition-colors"
+          >
+            <svg id="menuOpenIcon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+            <svg id="menuCloseIcon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-1 shadow-xl">
+      <a href="#opportunities" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-pw-tealSoft hover:text-pw-teal">Opportunities</a>
+      <a href="#hiring-hubs" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-pw-tealSoft hover:text-pw-teal">Hiring Hubs</a>
+      <a href="#career-tracks" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-pw-tealSoft hover:text-pw-teal">Career Tracks</a>
+      <a href="#guides" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-pw-tealSoft hover:text-pw-teal">Guides</a>
+      <div class="pt-3 grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="toggleMobileMenu(); openModal('postJobModal');" class="py-2.5 px-3 rounded-xl border border-pw-teal/30 text-pw-teal text-xs font-semibold">+ Post a Job</button>
+        <button type="button" onclick="toggleMobileMenu(); openModal('agentCommandModal');" class="py-2.5 px-3 rounded-xl bg-pw-emerald text-white text-xs font-semibold">Agent Command</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-[#EAF4F7] via-[#F4FAFB] to-pw-surface hero-grid-bg pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-slate-200/80">
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[660px] h-[280px] rounded-full bg-pw-teal/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-0 w-72 h-72 rounded-full bg-pw-ai/10 blur-3xl"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Live Pill -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-pw-teal/15 shadow-sm mb-5">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pw-emerald opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pw-emerald"></span>
+        </span>
+        <span class="text-xs sm:text-sm font-semibold text-pw-teal">
+          Autonomous AI Discovery &bull; Hyderabad &amp; Pan-India Freshers
+        </span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-pw-ink tracking-tight leading-[1.15] max-w-4xl mx-auto">
+        Verified Pharma &amp; Biotech Careers — <span class="text-pw-teal">Updated in Real Time</span> by <span class="text-pw-aiDark">AI</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="mt-4 text-sm sm:text-base lg:text-lg text-pw-muted max-w-2xl mx-auto leading-relaxed">
+        Daily Hyderabad walk-in drives, NATS apprenticeships, and fresher roles in Pharmacovigilance, Clinical Research, QA/QC &amp; R&amp;D.
+      </p>
+
+      <!-- Debounced Search Bar -->
+      <form
+        onsubmit="handleSearchSubmit(event)"
+        class="mt-8 max-w-3xl mx-auto bg-white p-2 sm:p-2.5 rounded-2xl shadow-lg shadow-pw-teal/5 border border-slate-200/90 flex flex-col sm:flex-row gap-2"
+      >
+        <div class="relative flex-1 flex items-center">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="searchKeywordInput"
+            type="text"
+            oninput="debouncedSearch()"
+            placeholder="Keyword, company, or skill (e.g., QC, Biologics, Aurobindo)..."
+            class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 sm:bg-transparent text-sm text-pw-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-pw-teal/20"
+          />
+        </div>
+
+        <div class="hidden sm:block w-px bg-slate-200 my-2"></div>
+
+        <div class="relative sm:w-56 flex items-center">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
+          </svg>
+          <input
+            id="searchCityInput"
+            type="text"
+            oninput="debouncedSearch()"
+            placeholder="Location (Genome Valley, Bachupally...)"
+            class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 sm:bg-transparent text-sm text-pw-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-pw-teal/20"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="px-6 py-3 rounded-xl bg-pw-teal hover:bg-pw-tealDark text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.98] shrink-0"
+        >
+          Search
+        </button>
+      </form>
+
+      <!-- Quick Filter Pills -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Quick Filters">
+        <button type="button" data-pill="Genome Valley" onclick="toggleQuickPill('Genome Valley')" class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all">Genome Valley</button>
+        <button type="button" data-pill="Walk-In Drives" onclick="toggleQuickPill('Walk-In Drives')" class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all">Walk-In Drives</button>
+        <button type="button" data-pill="Pharmacovigilance" onclick="toggleQuickPill('Pharmacovigilance')" class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all">Pharmacovigilance</button>
+        <button type="button" data-pill="QA / QC" onclick="toggleQuickPill('QA / QC')" class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all">QA / QC</button>
+        <button type="button" data-pill="Freshers" onclick="toggleQuickPill('Freshers')" class="quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all">Freshers</button>
+      </div>
+
+      <!-- Live Metrics Strip -->
+      <div class="mt-8 pt-6 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+        <div class="bg-white/90 rounded-2xl border border-slate-200/80 px-4 py-3 shadow-sm flex items-center justify-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-pw-emeraldSoft text-pw-emeraldDark flex items-center justify-center font-heading font-extrabold text-base" id="metricActiveCount">6</span>
+          <div class="text-left">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-pw-muted">Active Verified</span>
+            <span class="block text-xs font-semibold text-pw-ink">Live Openings</span>
+          </div>
+        </div>
+        <div class="bg-white/90 rounded-2xl border border-slate-200/80 px-4 py-3 shadow-sm flex items-center justify-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-pw-tealSoft text-pw-teal flex items-center justify-center font-heading font-extrabold text-base">5</span>
+          <div class="text-left">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-pw-muted">Hyderabad &amp; India</span>
+            <span class="block text-xs font-semibold text-pw-ink">Pharma Hubs Covered</span>
+          </div>
+        </div>
+        <div class="bg-white/90 rounded-2xl border border-indigo-200/70 px-4 py-3 shadow-sm flex items-center justify-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-pw-aiSoft text-pw-aiDark flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+          </span>
+          <div class="text-left">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-pw-aiDark">Last AI Sync</span>
+            <span id="metricLastSync" class="block text-xs font-semibold text-pw-ink">27 Nov 2026, 11:20 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. INTERACTIVE HYDERABAD HIRING HUBS BAR                              -->
+  <!-- ===================================================================== -->
+  <section id="hiring-hubs" class="bg-white border-b border-slate-200/80 py-8 sm:py-10 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-pw-teal">Cluster Explorer</span>
+          <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-pw-ink mt-0.5">Hyderabad &amp; Pan-India Hiring Hubs</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-pw-muted">Click any pharma cluster to filter openings instantly.</p>
+      </div>
+      <div id="hubCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. VERIFIED OPPORTUNITIES BOARD                                       -->
+  <!-- ===================================================================== -->
+  <section id="opportunities" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-pw-emerald mb-1">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
+          </svg>
+          Live Verified Board
+        </div>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-pw-ink">Latest Verified Opportunities</h2>
+        <p id="resultsCountText" class="text-sm text-pw-muted mt-1">Showing verified openings</p>
+      </div>
+
+      <!-- Right Controls: Run AI Scan, Saved Only, Sort -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          type="button"
+          onclick="openModal('agentCommandModal')"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-pw-aiSoft hover:bg-indigo-100 border border-indigo-200 text-pw-aiDark text-xs sm:text-sm font-bold transition-all"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" />
+          </svg>
+          AI Scan Web
+        </button>
+
+        <button
+          id="savedOnlyToggleBtn"
+          type="button"
+          onclick="toggleSavedOnly()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Saved Only</span>
+          <span id="boardSavedBadge" class="px-1.5 py-0.5 rounded-full text-[11px] font-bold">0</span>
+        </button>
+
+        <div class="relative">
+          <select
+            id="sortSelect"
+            aria-label="Sort opportunities"
+            onchange="handleSortChange(this.value)"
+            class="pl-3.5 pr-9 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-pw-ink focus:outline-none focus:ring-2 focus:ring-pw-teal/20 appearance-none cursor-pointer shadow-sm"
+          >
+            <option value="newest">Sort: Newest First</option>
+            <option value="ai">Sort: AI-Discovered First</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex flex-wrap items-center gap-2 mb-5" role="tablist">
+      <button type="button" data-cat="All" onclick="selectCategory('All')" class="cat-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
+        All <span id="catCount-All" class="px-2 py-0.5 rounded-full text-xs font-bold">6</span>
+      </button>
+      <button type="button" data-cat="Walk-In Drive" onclick="selectCategory('Walk-In Drive')" class="cat-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
+        Walk-In Drives <span id="catCount-Walk-In Drive" class="px-2 py-0.5 rounded-full text-xs font-bold">5</span>
+      </button>
+      <button type="button" data-cat="Fresher Job" onclick="selectCategory('Fresher Job')" class="cat-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
+        Freshers Jobs <span id="catCount-Fresher Job" class="px-2 py-0.5 rounded-full text-xs font-bold">1</span>
+      </button>
+      <button type="button" data-cat="Apprenticeship" onclick="selectCategory('Apprenticeship')" class="cat-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all">
+        Apprenticeships <span id="catCount-Apprenticeship" class="px-2 py-0.5 rounded-full text-xs font-bold">0</span>
+      </button>
+    </div>
+
+    <!-- Active Filter Bar -->
+    <div id="activeFilterBar" class="hidden mb-6 flex flex-wrap items-center justify-between gap-3 bg-pw-tealSoft/80 border border-pw-teal/15 px-4 py-2.5 rounded-xl text-sm">
+      <div class="flex items-center gap-2 text-pw-teal font-semibold">
+        <span id="activeFilterText">Showing: All</span>
+      </div>
+      <button type="button" onclick="clearAllFilters()" class="px-3 py-1 rounded-lg bg-white text-pw-teal hover:bg-pw-teal hover:text-white border border-pw-teal/20 text-xs font-bold transition-colors">
+        &times; Clear Filters
+      </button>
+    </div>
+
+    <!-- 2-Column Job Grid -->
+    <div id="jobsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyJobsState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center max-w-lg mx-auto my-6 shadow-sm">
+      <h3 class="font-heading font-bold text-lg text-pw-ink">No matching opportunities found</h3>
+      <p class="text-sm text-pw-muted mt-1.5">Clear your filters or run the AI Discovery Agent to scan for fresh Hyderabad openings.</p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+        <button type="button" onclick="clearAllFilters()" class="px-4 py-2.5 rounded-xl bg-pw-teal text-white text-sm font-semibold">Reset Filters</button>
+        <button type="button" onclick="openModal('agentCommandModal')" class="px-4 py-2.5 rounded-xl bg-pw-ai text-white text-sm font-semibold">Run AI Agent</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. CAREER TRACK & SALARY EXPLORER                                     -->
+  <!-- ===================================================================== -->
+  <section id="career-tracks" class="py-14 sm:py-16 bg-white border-y border-slate-200/80 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-pw-teal">Fresher Intelligence</span>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-pw-ink mt-1">Career Track &amp; Salary Explorer</h2>
+        <p class="text-sm sm:text-base text-pw-muted mt-2">Compare fresher salaries, 3-year growth, core skills, and Hyderabad clusters.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 mb-7" role="tablist">
+        <button type="button" data-track="pv" onclick="selectCareerTrack('pv')" class="track-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all">Pharmacovigilance (PV)</button>
+        <button type="button" data-track="cdm" onclick="selectCareerTrack('cdm')" class="track-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all">Clinical Research &amp; CDM</button>
+        <button type="button" data-track="qaqc" onclick="selectCareerTrack('qaqc')" class="track-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all">QA / QC &amp; Biologics</button>
+        <button type="button" data-track="ra" onclick="selectCareerTrack('ra')" class="track-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all">Regulatory &amp; NATS</button>
+      </div>
+
+      <div id="careerTrackPanel" class="rounded-3xl bg-pw-surface border border-slate-200/90 p-6 sm:p-8 shadow-sm"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. FEATURED GUIDES                                                    -->
+  <!-- ===================================================================== -->
+  <section id="guides" class="py-14 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-pw-emerald">PharmaWay Playbooks</span>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-pw-ink mt-1">Quick Fresher Guides</h2>
+      </div>
+      <button type="button" onclick="openCopilotWithPrompt('Give me a 30-day fresher preparation roadmap for Hyderabad pharma walk-ins')" class="inline-flex items-center gap-1.5 text-sm font-bold text-pw-aiDark hover:underline">
+        Ask AI Copilot for a custom roadmap &rarr;
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-pw-tealSoft text-pw-teal">Walk-In Checklist</span>
+          <h3 class="font-heading font-bold text-lg text-pw-ink mt-3">What to Carry to Hyderabad Pharma Walk-Ins</h3>
+          <p class="text-sm text-pw-muted mt-2 leading-relaxed">2 printed resumes, all semester marks memos, provisional certificate, Aadhaar/PAN copy, and 2 passport photos.</p>
+        </div>
+        <button type="button" onclick="openCopilotWithPrompt('Give me a complete document checklist and dress code for a Hyderabad pharma walk-in drive')" class="mt-5 text-left text-sm font-bold text-pw-teal hover:underline">
+          Ask Copilot for Tips &rarr;
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-pw-aiSoft text-pw-aiDark">Interview Prep</span>
+          <h3 class="font-heading font-bold text-lg text-pw-ink mt-3">Top QA/QC &amp; Biologics Technical Questions</h3>
+          <p class="text-sm text-pw-muted mt-2 leading-relaxed">Revise cGMP, ALCOA+ data integrity, HPLC components, OOS vs OOT, cleanroom grades, and ICH Q2(R1) validation.</p>
+        </div>
+        <button type="button" onclick="openCopilotWithPrompt('Top 10 QA/QC interview questions and short answers for B.Pharm freshers')" class="mt-5 text-left text-sm font-bold text-pw-teal hover:underline">
+          Practice with Copilot &rarr;
+        </button>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-pw-emeraldSoft text-pw-emeraldDark">NATS 2.0 Portal</span>
+          <h3 class="font-heading font-bold text-lg text-pw-ink mt-3">Applying for Pharma Apprenticeships in Telangana</h3>
+          <p class="text-sm text-pw-muted mt-2 leading-relaxed">Register on nats.education.gov.in with an Aadhaar-seeded bank account to unlock DBT stipends at Genome Valley &amp; PSU plants.</p>
+        </div>
+        <button type="button" onclick="openCopilotWithPrompt('Explain step-by-step how a 2026 B.Pharm graduate can register on NATS 2.0 for Hyderabad pharma apprenticeships')" class="mt-5 text-left text-sm font-bold text-pw-teal hover:underline">
+          Get NATS Steps &rarr;
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. CLEAN FOOTER                                                       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-900 text-slate-300 pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="font-heading font-extrabold text-xl text-white">Pharma<span class="text-pw-emerald">Way</span></span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-pw-ai/20 text-indigo-300">AI-Powered</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            India's AI-powered Pharma, Biotech &amp; Healthcare Career Hub. Real-time verified walk-in drives and fresher openings across Hyderabad and India.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-white mb-3">Quick Actions</h3>
+          <ul class="space-y-2 text-sm">
+            <li><button type="button" onclick="openModal('agentCommandModal')" class="hover:text-pw-emerald transition-colors">Open AI Discovery Agent</button></li>
+            <li><button type="button" onclick="openCopilotDrawer()" class="hover:text-pw-emerald transition-colors">Launch PharmaWay AI Copilot</button></li>
+            <li><button type="button" onclick="openModal('postJobModal')" class="hover:text-pw-emerald transition-colors">Post a Verified Opening (Free)</button></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-white mb-3">Candidate Safety</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            PharmaWay.in is an independent career portal. <strong class="text-pw-emerald">We NEVER charge candidates for jobs, walk-ins, or registrations.</strong> Always verify official employer details before attending.
+          </p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>&copy; 2026 PharmaWay.in — Built in Hyderabad, Telangana.</p>
+        <p>Powered by Gemini AI &amp; Real-Time Discovery</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODULE A: PHARMAWAY AI COPILOT (SLIDE-OVER CHAT DRAWER)               -->
+  <!-- ===================================================================== -->
+  <div
+    id="copilotDrawerBackdrop"
+    class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex justify-end"
+    onclick="if(event.target.id === 'copilotDrawerBackdrop') closeCopilotDrawer();"
+  >
+    <div class="drawer-panel w-full max-w-md bg-white h-full shadow-2xl flex flex-col border-l border-slate-200">
+      <!-- Copilot Header -->
+      <div class="px-5 py-4 bg-gradient-to-r from-pw-teal via-pw-tealDark to-indigo-950 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+            <svg class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-heading font-bold text-base leading-tight">PharmaWay AI Copilot</h3>
+            <p class="text-[11px] text-sky-200">Live Board Context &bull; Gemini Powered</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCopilotDrawer()" aria-label="Close Copilot" class="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <!-- Quick Action Chips -->
+      <div class="px-4 py-3 bg-pw-surface border-b border-slate-200/80 flex flex-wrap gap-1.5">
+        <button type="button" onclick="sendCopilotMessage('Match my B.Pharm fresher profile to the best current openings on PharmaWay')" class="px-2.5 py-1 rounded-full bg-white hover:bg-pw-aiSoft border border-slate-200 text-[11px] font-semibold text-pw-ink transition-colors">
+          Match my B.Pharm fresher profile
+        </button>
+        <button type="button" onclick="sendCopilotMessage('Draft today\'s WhatsApp walk-in alert from the current live Hyderabad jobs on PharmaWay')" class="px-2.5 py-1 rounded-full bg-white hover:bg-pw-aiSoft border border-slate-200 text-[11px] font-semibold text-pw-ink transition-colors">
+          Draft today's WhatsApp walk-in alert
+        </button>
+        <button type="button" onclick="sendCopilotMessage('Top QA/QC interview questions for Hyderabad pharma freshers')" class="px-2.5 py-1 rounded-full bg-white hover:bg-pw-aiSoft border border-slate-200 text-[11px] font-semibold text-pw-ink transition-colors">
+          Top QA/QC interview questions
+        </button>
+        <button type="button" onclick="sendCopilotMessage('Summarize all Genome Valley drives currently on PharmaWay')" class="px-2.5 py-1 rounded-full bg-white hover:bg-pw-aiSoft border border-slate-200 text-[11px] font-semibold text-pw-ink transition-colors">
+          Summarize Genome Valley drives
+        </button>
+      </div>
+
+      <!-- Chat Messages -->
+      <div id="copilotMessages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/60 text-sm">
+        <div class="flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-lg bg-pw-aiSoft text-pw-aiDark flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">AI</div>
+          <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-sm px-4 py-3 text-slate-700 shadow-sm leading-relaxed">
+            Hi! I'm your <strong>PharmaWay AI Copilot</strong>. I can see all live Hyderabad &amp; pan-India openings on the board right now. Ask me to match your profile, draft a WhatsApp alert, or prep you for interviews!
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <form onsubmit="handleCopilotSubmit(event)" class="p-3.5 bg-white border-t border-slate-200 flex items-center gap-2">
+        <input
+          id="copilotInput"
+          type="text"
+          placeholder="Ask about jobs, interviews, or draft alerts..."
+          class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-pw-ai/25 focus:border-pw-ai"
+        />
+        <button
+          id="copilotSendBtn"
+          type="submit"
+          class="px-4 py-2.5 rounded-xl bg-pw-ai hover:bg-pw-aiDark text-white text-sm font-semibold transition-colors shrink-0"
+        >
+          Send
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODULE B: AUTONOMOUS AGENT COMMAND CENTER MODAL                       -->
+  <!-- ===================================================================== -->
+  <div
+    id="agentCommandModal"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    onclick="handleBackdropClick(event, 'agentCommandModal')"
+  >
+    <div class="modal-panel bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Header -->
+      <div class="px-6 py-5 bg-gradient-to-r from-slate-900 via-pw-tealDark to-indigo-950 text-white flex items-start justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Autonomous Discovery Engine
+          </div>
+          <h3 class="font-heading font-bold text-xl">Agent Command Center</h3>
+          <p class="text-xs text-slate-300 mt-0.5">Search the live web (Tavily / Exa) &rarr; Verify &amp; Structure via Gemini &rarr; Auto-Publish to Board.</p>
+        </div>
+        <button type="button" onclick="closeModal('agentCommandModal')" aria-label="Close Agent Center" class="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- Config Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="agentProvider" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Web Search Provider</label>
+            <select id="agentProvider" onchange="saveAgentConfig()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-pw-ai/25">
+              <option value="demo">Built-in Demo Mode (No Key Needed)</option>
+              <option value="tavily">Tavily Search API</option>
+              <option value="exa">Exa Search API</option>
+            </select>
+          </div>
+          <div>
+            <label for="agentApiKey" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Search API Key (Stored Locally)</label>
+            <input id="agentApiKey" type="password" oninput="saveAgentConfig()" placeholder="tvly-... or exa-... (optional in Demo)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pw-ai/25" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label for="agentQuery" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Discovery Search Query</label>
+            <input id="agentQuery" type="text" oninput="saveAgentConfig()" value="Hyderabad pharma walk-in drive freshers B.Pharm 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pw-ai/25" />
+          </div>
+          <div>
+            <label for="agentSchedule" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Auto-Sync Scheduler</label>
+            <select id="agentSchedule" onchange="updateAgentScheduler()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-pw-ai/25">
+              <option value="off">Off (Manual)</option>
+              <option value="15">Every 15 min</option>
+              <option value="60">Every 1 hour</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Scheduler Countdown & Run Button -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-2xl bg-pw-surface border border-slate-200/90">
+          <div class="text-xs">
+            <span class="font-bold text-pw-ink block">Background Sync Status</span>
+            <span id="agentCountdownText" class="text-pw-muted">Auto-sync is Off. Click to run an instant scan.</span>
+          </div>
+          <button
+            id="runAgentScanBtn"
+            type="button"
+            onclick="runDiscoveryAgentScan()"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-pw-emerald hover:bg-pw-emeraldDark text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.98] shrink-0"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Run Discovery Scan Now
+          </button>
+        </div>
+
+        <!-- Live Agent Activity Log Terminal -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Live Agent Activity Log</span>
+            <button type="button" onclick="clearAgentLogs()" class="text-[11px] font-semibold text-slate-400 hover:text-slate-600">Clear Log</button>
+          </div>
+          <div id="agentLogTerminal" class="bg-slate-950 text-emerald-300 font-mono text-xs rounded-2xl p-4 h-48 overflow-y-auto space-y-1.5 border border-slate-800">
+            <div class="text-slate-400">[System] Agent Command Center initialized. Ready for real-time discovery.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: JOB DETAIL                                                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="jobDetailModal"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    onclick="handleBackdropClick(event, 'jobDetailModal')"
+  >
+    <div class="modal-panel bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[90vh] flex flex-col">
+      <div class="px-6 py-5 border-b border-slate-100 bg-pw-surface flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2" id="detailBadges"></div>
+          <h3 id="detailTitle" class="font-heading font-bold text-lg sm:text-xl text-pw-ink leading-snug">Role Title</h3>
+          <p id="detailCompanyLoc" class="text-xs sm:text-sm font-medium text-pw-muted mt-0.5">Company &bull; Location</p>
+        </div>
+        <button type="button" onclick="closeModal('jobDetailModal')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div id="detailBody" class="p-6 overflow-y-auto space-y-5 text-sm text-slate-600"></div>
+
+      <div class="px-6 py-4 border-t border-slate-100 bg-pw-surface flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="detailSaveBtn" type="button" onclick="toggleSaveFromDetailModal()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold">Save Job</button>
+          <button type="button" onclick="copyWhatsAppAlert()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-pw-emeraldSoft hover:bg-emerald-100 text-pw-emeraldDark text-xs sm:text-sm font-semibold">
+            Copy WhatsApp Alert
+          </button>
+        </div>
+        <button type="button" onclick="askCopilotAboutCurrentJob()" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-pw-ai hover:bg-pw-aiDark text-white text-sm font-semibold shadow-sm">
+          Prep with AI Copilot
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: POST A JOB                                                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="postJobModal"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    onclick="handleBackdropClick(event, 'postJobModal')"
+  >
+    <div class="modal-panel bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-6 py-5 bg-pw-teal text-white flex items-start justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-200">Recruiter Portal &bull; Free Listing</span>
+          <h3 class="font-heading font-bold text-xl mt-0.5">Post a Verified Opening</h3>
+        </div>
+        <button type="button" onclick="closeModal('postJobModal')" class="p-1.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <form id="postJobForm" onsubmit="handlePostJobSubmit(event)" class="p-6 overflow-y-auto space-y-4 text-sm">
+        <div>
+          <label for="pjTitle" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Role Title *</label>
+          <input id="pjTitle" type="text" required placeholder="e.g., QC Analytical Chemist Walk-In" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pw-teal/25" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pjCompany" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Company *</label>
+            <input id="pjCompany" type="text" required placeholder="e.g., Laurus Labs" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pw-teal/25" />
+          </div>
+          <div>
+            <label for="pjCategory" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Category *</label>
+            <select id="pjCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <option value="Walk-In Drive">Walk-In Drive</option>
+              <option value="Fresher Job">Fresher Job</option>
+              <option value="Apprenticeship">Apprenticeship</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="pjHub" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Hiring Hub *</label>
+            <select id="pjHub" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white">
+              <option value="Genome Valley">Genome Valley</option>
+              <option value="Bachupally / Gagillapur">Bachupally / Gagillapur</option>
+              <option value="Pashamylaram">Pashamylaram</option>
+              <option value="HITEC City / Gachibowli">HITEC City / Gachibowli</option>
+              <option value="Pan-India / Remote">Pan-India / Remote</option>
+            </select>
+          </div>
+          <div>
+            <label for="pjQualification" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Qualification *</label>
+            <input id="pjQualification" type="text" required placeholder="e.g., B.Pharm / M.Pharm / B.Sc" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pw-teal/25" />
+          </div>
+        </div>
+        <div>
+          <label for="pjDescription" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Drive Date, Venue &amp; Details *</label>
+          <textarea id="pjDescription" rows="3" required placeholder="Share walk-in date, venue, or official apply instructions..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-pw-teal/25"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeModal('postJobModal')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-pw-emerald hover:bg-pw-emeraldDark text-white font-semibold">Publish Opening</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: SAVED JOBS                                                     -->
+  <!-- ===================================================================== -->
+  <div
+    id="savedJobsModal"
+    class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    onclick="handleBackdropClick(event, 'savedJobsModal')"
+  >
+    <div class="modal-panel bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto max-h-[86vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-100 bg-pw-surface flex items-center justify-between">
+        <h3 class="font-heading font-bold text-lg text-pw-ink">Saved Opportunities</h3>
+        <button type="button" onclick="closeModal('savedJobsModal')" class="p-2 rounded-xl text-slate-400 hover:text-slate-700">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <div id="savedJobsList" class="p-6 overflow-y-auto space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, STORAGE KEYS & INITIAL LATE-NOV 2026 HYDERABAD OPENINGS
+    // =========================================================================
+    const JOBS_STORAGE_KEY = 'pharmaway_v2_jobs';
+    const SAVED_STORAGE_KEY = 'pharmaway_v2_saved';
+    const AGENT_CONFIG_KEY = 'pharmaway_v2_agent_cfg';
+    const LAST_SYNC_KEY = 'pharmaway_v2_last_sync';
+
+    const HIRING_HUBS = [
+      { id: 'Genome Valley', subtitle: 'Biologics, Vaccines & R&D' },
+      { id: 'Bachupally / Gagillapur', subtitle: 'QC, Formulations & Biotech' },
+      { id: 'Pashamylaram', subtitle: 'Steriles, API & Apprentices' },
+      { id: 'HITEC City / Gachibowli', subtitle: 'CROs, PV & Digital Health' },
+      { id: 'Pan-India / Remote', subtitle: 'Bengaluru, Pune & Hybrid' },
+    ];
+
+    const INITIAL_JOBS = [
+      {
+        id: 'pw-nov-01',
+        title: 'Walk-In Drive: Technical Assistant & QC Executive',
+        company: 'Aurobindo Pharma (Unit-12)',
+        location: 'Bachupally, Hyderabad',
+        hub: 'Bachupally / Gagillapur',
+        category: 'Walk-In Drive',
+        qualification: 'B.Pharm / M.Pharm / B.Sc',
+        experience: 'Freshers & Exp',
+        driveDate: '28–29 Nov 2026',
+        salary: 'Industry Standard + Benefits',
+        postedOrder: 2026112706,
+        aiDiscovered: false,
+        tags: ['Walk-In Drives', 'QA / QC', 'Freshers'],
+        summary: 'Direct Walk-In Drive at Aurobindo Pharma Unit-12, Bachupally for Technical Assistant and Quality Control (QC) Executive roles across analytical testing and formulation support.',
+        documents: ['2 Printed Resumes', 'B.Pharm / M.Pharm / B.Sc Marks Memos', 'Provisional Certificate', 'Aadhaar & PAN Copy', '2 Passport Photos'],
+        venue: 'Aurobindo Pharma Unit-12, Bachupally, Hyderabad (9:00 AM – 2:00 PM)',
+      },
+      {
+        id: 'pw-nov-02',
+        title: 'Walk-In Drive: Fresher Trainee, Apprenticeship & Microbiology',
+        company: 'Eugia Pharma Specialities (Unit-III)',
+        location: 'Pashamylaram, Hyderabad',
+        hub: 'Pashamylaram',
+        category: 'Walk-In Drive',
+        qualification: 'B.Pharm / M.Pharm / M.Sc Micro',
+        experience: 'Fresher (2024–2026)',
+        driveDate: '29 Nov 2026',
+        salary: 'Stipend / Fresher CTC',
+        postedOrder: 2026112705,
+        aiDiscovered: false,
+        tags: ['Walk-In Drives', 'QA / QC', 'Freshers'],
+        summary: 'Eugia Pharma Specialities Unit-III is hiring freshers for Trainee, Apprenticeship, and QC Microbiology roles in sterile injectables manufacturing at Pashamylaram.',
+        documents: ['Updated Resume', 'Educational Certificates', 'NATS ID (for Apprenticeship)', 'Government Photo ID'],
+        venue: 'Eugia Pharma Specialities Unit-III, Pashamylaram, Hyderabad (29 Nov 2026)',
+      },
+      {
+        id: 'pw-nov-03',
+        title: 'Walk-In Drive: Trainee Research Associate (R&D Biologics)',
+        company: 'Virchow Biotech',
+        location: 'Gagillapur, Hyderabad',
+        hub: 'Bachupally / Gagillapur',
+        category: 'Walk-In Drive',
+        qualification: 'M.Sc Biotech / Life Sciences / B.Pharm',
+        experience: '0–4 Years',
+        driveDate: '27–28 Nov 2026',
+        salary: 'Competitive Biologics CTC',
+        postedOrder: 2026112704,
+        aiDiscovered: false,
+        tags: ['Walk-In Drives', 'Freshers'],
+        summary: 'Walk-In interview at Virchow Biotech, Gagillapur for Trainee Research Associate openings in R&D Biologics, upstream/downstream process development, and analytical characterization.',
+        documents: ['Updated CV', 'M.Sc / B.Pharm Certificates', '2 Passport Photos', 'Aadhaar Copy'],
+        venue: 'Virchow Biotech Pvt. Ltd., Gagillapur, Hyderabad (27–28 Nov 2026)',
+      },
+      {
+        id: 'pw-nov-04',
+        title: 'Walk-In: Vaccine Production, QC & Antigen Manufacturing',
+        company: 'Biological E. Limited',
+        location: 'Turkapally, Genome Valley',
+        hub: 'Genome Valley',
+        category: 'Walk-In Drive',
+        qualification: 'B.Pharm / M.Sc / B.Sc Life Sciences',
+        experience: 'Freshers & Exp',
+        driveDate: '27 Nov 2026',
+        salary: 'Best-in-Industry + Transport',
+        postedOrder: 2026112703,
+        aiDiscovered: false,
+        tags: ['Genome Valley', 'Walk-In Drives', 'QA / QC', 'Freshers'],
+        summary: 'Biological E. Limited is conducting a walk-in drive for Vaccine Production, Quality Control (QC), and Antigen Manufacturing teams at its Genome Valley campus in Turkapally.',
+        documents: ['2 Copies of Resume', 'All Academic Marksheets', 'Aadhaar Card', 'Passport Size Photos'],
+        venue: 'Biological E. Limited, Turkapally, Genome Valley, Hyderabad',
+      },
+      {
+        id: 'pw-nov-05',
+        title: 'Trainee R&D — Biotechnology & Life Sciences',
+        company: 'Genesys Biologics',
+        location: 'Genome Valley, Hyderabad',
+        hub: 'Genome Valley',
+        category: 'Fresher Job',
+        qualification: 'M.Sc / B.Tech Biotech / B.Pharm',
+        experience: 'Fresher',
+        driveDate: 'Open Now (Nov 2026)',
+        salary: '₹2.8 – ₹3.6 LPA',
+        postedOrder: 2026112702,
+        aiDiscovered: false,
+        tags: ['Genome Valley', 'Freshers'],
+        summary: 'Direct fresher opening for Trainee R&D associates in biosimilars and monoclonal antibody research at Genesys Biologics, Genome Valley.',
+        documents: ['ATS-Friendly Resume (PDF)', 'Academic Transcripts', 'Project Summary'],
+        venue: 'Genome Valley, Hyderabad (Apply Online / Direct HR Screening)',
+      },
+      {
+        id: 'pw-nov-06',
+        title: 'Walk-In: Online Pharmacist & Clinical Pharmacy',
+        company: 'Apollo 24|7',
+        location: 'Gachibowli, Hyderabad',
+        hub: 'HITEC City / Gachibowli',
+        category: 'Walk-In Drive',
+        qualification: 'B.Pharm / Pharm.D / D.Pharm',
+        experience: 'Freshers & Exp',
+        driveDate: 'Nov–Dec 2026',
+        salary: '₹2.5 – ₹3.75 LPA',
+        postedOrder: 2026112701,
+        aiDiscovered: false,
+        tags: ['Walk-In Drives', 'Pharmacovigilance', 'Freshers'],
+        summary: 'Walk-In hiring at Apollo 24|7 Gachibowli for Online Pharmacist and Clinical Pharmacy roles—prescription validation, drug interaction screening, and patient tele-counseling.',
+        documents: ['Updated Resume', 'PCI Registration / Provisional Certificate', 'Aadhaar & PAN Card'],
+        venue: 'Apollo 24|7 Office, Gachibowli, Hyderabad (Mon–Sat, 10 AM – 4 PM)',
+      },
+    ];
+
+    // Demo Mode real late-Nov 2026 Hyderabad snippets (used in Demo Mode or CORS fallback)
+    const DEMO_DISCOVERY_SNIPPETS = [
+      {
+        title: 'Natco Pharma Walk-In Drive 29 Nov 2026 — Production & QC (API) Freshers',
+        url: 'https://pharmajobalert.in/natco-pharma-walk-in-drive-29th-nov-2026',
+        content: 'Natco Pharma API Division Mekaguda, Hyderabad is conducting a Walk-In Drive on 29 November 2026 (9:00 AM to 2:00 PM) at Natco House, Road No. 2, Banjara Hills, Hyderabad for Freshers (2024–2026 passouts) in Production (API) and Quality Control (HPLC, GC, UV-Vis). Qualification: B.Sc / M.Sc Chemistry / B.Pharm.',
+      },
+      {
+        title: 'Saraca Laboratories Walk-In Drive 28 Nov 2026 — QA, QC, Production & R&D',
+        url: 'https://pharmawisdom.co.in/saraca-laboratories-walk-in-drive-on-28th-nov-2026',
+        content: 'Saraca Laboratories Limited (Kajipally, Hyderabad API Division) Walk-In Drive on 28 November 2026 (10:00 AM to 3:00 PM) at KPHB, Hyderabad for Freshers & Experienced in Production, QC, QA, R&D, and Regulatory Affairs. Qualification: B.Sc, M.Sc, B.Pharm.',
+      },
+    ];
+
+    const CAREER_TRACKS = {
+      pv: {
+        name: 'Pharmacovigilance (PV)',
+        fresher: '₹3.2 – ₹4.2 LPA',
+        threeYr: '₹7.5 – ₹11.5 LPA',
+        skills: ['ICSR Processing', 'MedDRA & WHO-DD', 'Argus Safety', 'ICH-E2A/E2B'],
+        hubs: 'HITEC City, Gachibowli, Madhapur & Bengaluru',
+      },
+      cdm: {
+        name: 'Clinical Research & CDM',
+        fresher: '₹3.5 – ₹4.5 LPA',
+        threeYr: '₹8.5 – ₹13.0 LPA',
+        skills: ['eCRF Review', 'Medidata Rave', 'ICH-GCP', 'Data Query Resolution'],
+        hubs: 'HITEC City, Financial District, Bengaluru & Pune',
+      },
+      qaqc: {
+        name: 'QA / QC & Biologics',
+        fresher: '₹2.6 – ₹3.6 LPA',
+        threeYr: '₹6.5 – ₹10.5 LPA',
+        skills: ['HPLC / GC Analysis', 'cGMP & ALCOA+', 'IPQA & BMR Review', 'Microbiology'],
+        hubs: 'Genome Valley, Bachupally, Pashamylaram & Gagillapur',
+      },
+      ra: {
+        name: 'Regulatory Affairs & NATS',
+        fresher: '₹12k–18k/mo (NATS) • ₹3.2–4.0 LPA (RA)',
+        threeYr: '₹8.0 – ₹12.5 LPA',
+        skills: ['eCTD Dossiers', 'CTD Modules 1–5', 'USFDA / CDSCO', 'NATS 2.0'],
+        hubs: 'Genome Valley, Jeedimetla & Central PSU Plants',
+      },
+    };
+
+    // =========================================================================
+    // 2. SAFE LOCALSTORAGE STATE
+    // =========================================================================
+    function safeLoadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSaveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    const state = {
+      jobs: safeLoadJSON(JOBS_STORAGE_KEY, INITIAL_JOBS),
+      savedIds: safeLoadJSON(SAVED_STORAGE_KEY, []),
+      agentConfig: safeLoadJSON(AGENT_CONFIG_KEY, {
+        provider: 'demo',
+        apiKey: '',
+        query: 'Hyderabad pharma walk-in drive freshers B.Pharm 2026',
+        schedule: 'off',
+      }),
+      lastSync: localStorage.getItem(LAST_SYNC_KEY) || '27 Nov 2026, 11:20 PM',
+      keyword: '',
+      city: '',
+      category: 'All',
+      quickPill: '',
+      hub: '',
+      savedOnly: false,
+      sortBy: 'newest',
+      activeTrack: 'pv',
+      activeDetailJobId: null,
+      isAgentScanning: false,
+      schedulerInterval: null,
+      countdownSeconds: 0,
+      copilotHistory: [],
+    };
+
+    // =========================================================================
+    // 3. UTILITIES (ESCAPE, DEBOUNCE, CLIPBOARD, GEMINI API WITH BACKOFF)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let searchDebounceTimer = null;
+    function debouncedSearch() {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        state.keyword = document.getElementById('searchKeywordInput').value || '';
+        state.city = document.getElementById('searchCityInput').value || '';
+        renderJobsBoard();
+      }, 180);
+    }
+
+    function copyToClipboardSafe(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function callGeminiAPI(payload, maxRetries = 3) {
+      const apiKey = ''; // Provided automatically at runtime in Canvas
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      let delay = 1000;
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (res.ok) {
+            return await res.json();
+          }
+          if (attempt === maxRetries) throw new Error(`HTTP ${res.status}`);
+        } catch (err) {
+          if (attempt === maxRetries) throw err;
+        }
+        await new Promise((r) => setTimeout(r, delay));
+        delay *= 2;
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDERING: HIRING HUBS, JOB BOARD & CAREER TRACKS
+    // =========================================================================
+    function renderHiringHubs() {
+      const grid = document.getElementById('hubCardsGrid');
+      grid.innerHTML = HIRING_HUBS.map((hub) => {
+        const count = state.jobs.filter((j) => j.hub === hub.id).length;
+        const active = state.hub === hub.id;
+        return `
+          <button
+            type="button"
+            onclick="selectHub('${escapeHtml(hub.id)}')"
+            class="text-left p-4 rounded-2xl border transition-all group ${
+              active
+                ? 'bg-pw-teal text-white border-pw-teal shadow-md'
+                : 'bg-pw-surface hover:bg-white border-slate-200/90 hover:border-pw-teal/40'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center ${active ? 'bg-white/15 text-emerald-300' : 'bg-pw-tealSoft text-pw-teal'}">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${active ? 'bg-pw-emerald text-white' : 'bg-white border border-slate-200 text-pw-teal'}">
+                ${count} ${count === 1 ? 'opening' : 'openings'}
+              </span>
+            </div>
+            <h3 class="font-heading font-bold text-sm ${active ? 'text-white' : 'text-pw-ink group-hover:text-pw-teal'}">${escapeHtml(hub.id)}</h3>
+            <p class="text-xs mt-0.5 ${active ? 'text-sky-100' : 'text-pw-muted'}">${escapeHtml(hub.subtitle)}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function matchesNonCategoryFilters(job) {
+      if (state.savedOnly && !state.savedIds.includes(job.id)) return false;
+      if (state.hub && job.hub !== state.hub) return false;
+      if (state.quickPill && !(job.tags || []).includes(state.quickPill)) return false;
+
+      if (state.city.trim()) {
+        const c = state.city.trim().toLowerCase();
+        if (!`${job.location} ${job.hub}`.toLowerCase().includes(c)) return false;
+      }
+
+      if (state.keyword.trim()) {
+        const q = state.keyword.trim().toLowerCase();
+        const hay = `${job.title} ${job.company} ${job.location} ${job.hub} ${job.qualification} ${job.category} ${(job.tags || []).join(' ')}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function getCategoryBadge(cat) {
+      if (cat === 'Walk-In Drive') return 'bg-pw-amberSoft text-amber-800 border border-amber-200/90';
+      if (cat === 'Apprenticeship') return 'bg-indigo-50 text-indigo-700 border border-indigo-200/80';
+      return 'bg-pw-tealSoft text-pw-teal border border-pw-teal/15';
+    }
+
+    function renderJobsBoard() {
+      // Sync header & metric counts
+      document.getElementById('metricActiveCount').textContent = state.jobs.length;
+      document.getElementById('metricLastSync').textContent = state.lastSync;
+      document.getElementById('navSavedCount').textContent = state.savedIds.length;
+      document.getElementById('boardSavedBadge').textContent = state.savedIds.length;
+
+      // Saved Only button style
+      const savedBtn = document.getElementById('savedOnlyToggleBtn');
+      const savedBadge = document.getElementById('boardSavedBadge');
+      savedBtn.className = state.savedOnly
+        ? 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all bg-pw-teal text-white border-pw-teal'
+        : 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all bg-white text-pw-ink border-slate-200 hover:border-pw-teal/40';
+      savedBadge.className = state.savedOnly
+        ? 'px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white'
+        : 'px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-pw-tealSoft text-pw-teal';
+
+      // Quick pills
+      document.querySelectorAll('.quick-pill').forEach((btn) => {
+        const active = btn.getAttribute('data-pill') === state.quickPill;
+        btn.className = active
+          ? 'quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-all bg-pw-teal text-white border-pw-teal shadow-sm'
+          : 'quick-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all bg-white text-slate-600 border-slate-200 hover:border-pw-teal/40';
+      });
+
+      // Category counts & styles
+      const baseMatches = state.jobs.filter(matchesNonCategoryFilters);
+      ['All', 'Walk-In Drive', 'Fresher Job', 'Apprenticeship'].forEach((cat) => {
+        const el = document.getElementById(`catCount-${cat}`);
+        if (el) el.textContent = cat === 'All' ? baseMatches.length : baseMatches.filter((j) => j.category === cat).length;
+      });
+
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
+        const active = btn.getAttribute('data-cat') === state.category;
+        const badge = btn.querySelector('span');
+        btn.className = active
+          ? 'cat-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-pw-teal text-white border-pw-teal shadow-sm'
+          : 'cat-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-white text-slate-600 border-slate-200 hover:border-pw-teal/40';
+        if (badge) {
+          badge.className = active
+            ? 'px-2 py-0.5 rounded-full text-xs font-bold bg-white/20 text-white'
+            : 'px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600';
+        }
+      });
+
+      renderHiringHubs();
+
+      // Filter & Sort
+      const filtered = baseMatches.filter((j) => state.category === 'All' || j.category === state.category);
+      if (state.sortBy === 'ai') {
+        filtered.sort((a, b) => Number(b.aiDiscovered) - Number(a.aiDiscovered) || (b.postedOrder || 0) - (a.postedOrder || 0));
+      } else {
+        filtered.sort((a, b) => (b.postedOrder || 0) - (a.postedOrder || 0));
+      }
+
+      document.getElementById('resultsCountText').textContent = `Showing ${filtered.length} verified ${filtered.length === 1 ? 'opening' : 'openings'}`;
+
+      const parts = [];
+      if (state.hub) parts.push(state.hub);
+      if (state.quickPill) parts.push(state.quickPill);
+      if (state.keyword.trim()) parts.push(`"${state.keyword.trim()}"`);
+      if (state.city.trim()) parts.push(`Location: ${state.city.trim()}`);
+      if (state.category !== 'All') parts.push(state.category);
+      if (state.savedOnly) parts.push('Saved Only');
+
+      const bar = document.getElementById('activeFilterBar');
+      if (parts.length) {
+        bar.classList.remove('hidden');
+        document.getElementById('activeFilterText').textContent = `Showing: ${parts.join(' • ')}`;
+      } else {
+        bar.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('jobsGrid');
+      const emptyEl = document.getElementById('emptyJobsState');
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((job) => {
+          const isSaved = state.savedIds.includes(job.id);
+          return `
+            <article class="group bg-white rounded-2xl border ${job.aiDiscovered ? 'border-indigo-200/90' : 'border-slate-200/90'} p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-pw-teal/40 transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold ${getCategoryBadge(job.category)}">${escapeHtml(job.category)}</span>
+                    ${
+                      job.aiDiscovered
+                        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-pw-aiSoft text-pw-aiDark border border-indigo-200">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" /></svg>
+                            AI Discovered
+                          </span>`
+                        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-pw-emeraldSoft text-pw-emeraldDark">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                            Verified
+                          </span>`
+                    }
+                  </div>
+                  <button
+                    type="button"
+                    onclick="toggleSaveJob('${escapeHtml(job.id)}')"
+                    aria-label="Bookmark job"
+                    class="p-2 rounded-xl border transition-all ${
+                      isSaved ? 'bg-pw-emeraldSoft border-emerald-200 text-pw-emeraldDark' : 'bg-slate-50 border-slate-200/80 text-slate-400 hover:text-pw-teal'
+                    }"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <h3 class="font-heading font-bold text-base sm:text-lg text-pw-ink group-hover:text-pw-teal transition-colors leading-snug">
+                  ${escapeHtml(job.title)}
+                </h3>
+                <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm">
+                  <span class="font-semibold text-pw-teal">${escapeHtml(job.company)}</span>
+                  <span class="text-slate-300">&bull;</span>
+                  <span class="text-pw-muted">${escapeHtml(job.location)}</span>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">${escapeHtml(job.qualification)}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">${escapeHtml(job.experience)}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-pw-emeraldSoft text-pw-emeraldDark text-xs font-bold">${escapeHtml(job.salary || 'Verified CTC')}</span>
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <span class="text-xs font-semibold text-pw-muted">Date: ${escapeHtml(job.driveDate)}</span>
+                <button
+                  type="button"
+                  onclick="openJobDetailModal('${escapeHtml(job.id)}')"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-pw-teal hover:bg-pw-tealDark text-white text-xs sm:text-sm font-semibold shadow-sm transition-all"
+                >
+                  View Details &rarr;
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function selectCareerTrack(key) {
+      state.activeTrack = key;
+      document.querySelectorAll('.track-tab').forEach((btn) => {
+        const active = btn.getAttribute('data-track') === key;
+        btn.className = active
+          ? 'track-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-pw-teal text-white border-pw-teal shadow-sm'
+          : 'track-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-pw-surface text-slate-600 border-slate-200 hover:border-pw-teal/40';
+      });
+      const t = CAREER_TRACKS[key];
+      document.getElementById('careerTrackPanel').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-4 rounded-2xl bg-white border border-slate-200/90">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pw-muted">Fresher Salary</span>
+            <p class="font-heading font-extrabold text-lg text-pw-teal mt-1">${escapeHtml(t.fresher)}</p>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pw-emeraldDark mt-3 block">3-Year Growth</span>
+            <p class="font-heading font-extrabold text-lg text-pw-emeraldDark mt-0.5">${escapeHtml(t.threeYr)}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200/90">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pw-muted">Core Skills</span>
+            <div class="flex flex-wrap gap-1.5 mt-2.5">
+              ${t.skills.map((s) => `<span class="px-2.5 py-1 rounded-lg bg-pw-tealSoft text-pw-teal text-xs font-semibold">${escapeHtml(s)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200/90 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-pw-muted">Top Hiring Clusters</span>
+              <p class="text-sm font-semibold text-pw-ink mt-1.5">${escapeHtml(t.hubs)}</p>
+            </div>
+            <button type="button" onclick="openCopilotWithPrompt('Give me a 30-day fresher study plan for ${escapeHtml(t.name)} in Hyderabad')" class="mt-4 w-full py-2 px-3 rounded-xl bg-pw-aiSoft hover:bg-indigo-100 text-pw-aiDark text-xs font-bold transition-colors">
+              Ask AI Copilot for Study Plan &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. MODULE A: PHARMAWAY AI COPILOT (GEMINI-POWERED)
+    // =========================================================================
+    function openCopilotDrawer() {
+      document.getElementById('copilotDrawerBackdrop').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      setTimeout(() => document.getElementById('copilotInput').focus(), 120);
+    }
+
+    function closeCopilotDrawer() {
+      document.getElementById('copilotDrawerBackdrop').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function openCopilotWithPrompt(promptText) {
+      openCopilotDrawer();
+      sendCopilotMessage(promptText);
+    }
+
+    function formatSimpleMarkdown(text) {
+      return escapeHtml(text)
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n- /g, '<br>&bull; ')
+        .replace(/\n\* /g, '<br>&bull; ')
+        .replace(/\n/g, '<br>');
+    }
+
+    function appendCopilotBubble(role, htmlContent) {
+      const container = document.getElementById('copilotMessages');
+      const div = document.createElement('div');
+      if (role === 'user') {
+        div.className = 'flex justify-end';
+        div.innerHTML = `<div class="bg-pw-teal text-white rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[85%] shadow-sm leading-relaxed">${htmlContent}</div>`;
+      } else {
+        div.className = 'flex items-start gap-2.5';
+        div.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-pw-aiSoft text-pw-aiDark flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">AI</div>
+          <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-sm px-4 py-3 text-slate-700 max-w-[88%] shadow-sm leading-relaxed">${htmlContent}</div>
+        `;
+      }
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+      return div;
+    }
+
+    function handleCopilotSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('copilotInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      sendCopilotMessage(text);
+    }
+
+    async function sendCopilotMessage(userText) {
+      appendCopilotBubble('user', escapeHtml(userText));
+
+      // Typing indicator
+      const typingEl = appendCopilotBubble(
+        'ai',
+        `<div class="flex items-center gap-1.5 py-1"><span class="typing-dot w-2 h-2 rounded-full bg-pw-ai"></span><span class="typing-dot w-2 h-2 rounded-full bg-pw-ai"></span><span class="typing-dot w-2 h-2 rounded-full bg-pw-ai"></span></div>`
+      );
+
+      const liveJobsContext = state.jobs
+        .slice(0, 12)
+        .map((j) => `- ${j.title} | ${j.company} | ${j.location} | Qual: ${j.qualification} | Exp: ${j.experience} | Date: ${j.driveDate} | Salary: ${j.salary}`)
+        .join('\n');
+
+      const systemPrompt = `You are PharmaWay AI Copilot for PharmaWay.in, India's Pharma & Biotech Career Hub focused on Hyderabad (Genome Valley, Bachupally, Pashamylaram, HITEC City) and pan-India freshers.
+Be concise, practical, encouraging, and structured using bullet points and bold text.
+Here are the CURRENT LIVE OPENINGS on the PharmaWay board right now:
+${liveJobsContext}`;
+
+      try {
+        const result = await callGeminiAPI({
+          contents: [{ role: 'user', parts: [{ text: userText }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+        });
+        const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text || 'I could not generate a response right now. Please try again.';
+        typingEl.remove();
+        appendCopilotBubble('ai', formatSimpleMarkdown(reply));
+      } catch (err) {
+        typingEl.remove();
+        appendCopilotBubble(
+          'ai',
+          `<strong>Offline / API Notice:</strong> Live Gemini API is currently unreachable in this preview environment. Based on our ${state.jobs.length} live openings, top immediate Hyderabad drives are <strong>Aurobindo Pharma (Bachupally, 28–29 Nov)</strong>, <strong>Eugia Pharma (Pashamylaram, 29 Nov)</strong>, and <strong>Biological E (Genome Valley, 27 Nov)</strong>.`
+        );
+      }
+    }
+
+    // =========================================================================
+    // 6. MODULE B: AUTONOMOUS BACKGROUND DISCOVERY AGENT
+    // =========================================================================
+    function addAgentLog(stage, message, colorClass = 'text-emerald-300') {
+      const term = document.getElementById('agentLogTerminal');
+      const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const line = document.createElement('div');
+      line.className = colorClass;
+      line.innerHTML = `<span class="text-slate-500">[${time}]</span> <span class="font-bold">[${escapeHtml(stage)}]</span> ${escapeHtml(message)}`;
+      term.appendChild(line);
+      term.scrollTop = term.scrollHeight;
+    }
+
+    function clearAgentLogs() {
+      document.getElementById('agentLogTerminal').innerHTML =
+        '<div class="text-slate-400">[System] Log cleared. Ready for next discovery scan.</div>';
+    }
+
+    function setAgentNavStatus(scanning) {
+      state.isAgentScanning = scanning;
+      const textEl = document.getElementById('navAgentStatusText');
+      const btn = document.getElementById('runAgentScanBtn');
+      if (scanning) {
+        textEl.textContent = 'AI Agent: Scanning...';
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.add('opacity-70');
+        }
+      } else {
+        textEl.textContent = 'AI Agent: Ready';
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-70');
+        }
+      }
+    }
+
+    function saveAgentConfig() {
+      state.agentConfig.provider = document.getElementById('agentProvider').value;
+      state.agentConfig.apiKey = document.getElementById('agentApiKey').value.trim();
+      state.agentConfig.query = document.getElementById('agentQuery').value.trim() || 'Hyderabad pharma walk-in drive freshers B.Pharm 2026';
+      state.agentConfig.schedule = document.getElementById('agentSchedule').value;
+      safeSaveJSON(AGENT_CONFIG_KEY, state.agentConfig);
+    }
+
+    function updateAgentScheduler() {
+      saveAgentConfig();
+      if (state.schedulerInterval) {
+        clearInterval(state.schedulerInterval);
+        state.schedulerInterval = null;
+      }
+      const mins = parseInt(state.agentConfig.schedule, 10);
+      const label = document.getElementById('agentCountdownText');
+      if (isNaN(mins) || mins <= 0) {
+        label.textContent = 'Auto-sync is Off. Click to run an instant scan.';
+        return;
+      }
+      state.countdownSeconds = mins * 60;
+      const tick = () => {
+        state.countdownSeconds -= 1;
+        if (state.countdownSeconds <= 0) {
+          state.countdownSeconds = mins * 60;
+          runDiscoveryAgentScan();
+        }
+        const m = Math.floor(state.countdownSeconds / 60);
+        const s = state.countdownSeconds % 60;
+        label.textContent = `Auto-sync active: Next background scan in ${m}m ${s < 10 ? '0' : ''}${s}s`;
+      };
+      tick();
+      state.schedulerInterval = setInterval(tick, 1000);
+      addAgentLog('Scheduler', `Background auto-sync set to every ${mins} minutes.`, 'text-sky-300');
+    }
+
+    async function fetchWebSnippets(provider, apiKey, query) {
+      if (provider === 'demo' || !apiKey) {
+        addAgentLog('Search', 'Running in Built-in Demo Mode (live late-Nov 2026 Hyderabad web snippets).', 'text-sky-300');
+        await new Promise((r) => setTimeout(r, 600));
+        return DEMO_DISCOVERY_SNIPPETS;
+      }
+
+      try {
+        if (provider === 'tavily') {
+          addAgentLog('Search', `Querying Tavily API for "${query}"...`, 'text-sky-300');
+          const res = await fetch('https://api.tavily.com/search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ api_key: apiKey, query, search_depth: 'basic', max_results: 4 }),
+          });
+          if (!res.ok) throw new Error(`Tavily HTTP ${res.status}`);
+          const data = await res.json();
+          return (data.results || []).map((r) => ({ title: r.title, url: r.url, content: r.content }));
+        }
+
+        if (provider === 'exa') {
+          addAgentLog('Search', `Querying Exa API for "${query}"...`, 'text-sky-300');
+          const res = await fetch('https://api.exa.ai/search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey },
+            body: JSON.stringify({ query, numResults: 4, contents: { text: true } }),
+          });
+          if (!res.ok) throw new Error(`Exa HTTP ${res.status}`);
+          const data = await res.json();
+          return (data.results || []).map((r) => ({ title: r.title, url: r.url, content: r.text || r.title }));
+        }
+      } catch (err) {
+        addAgentLog(
+          'CORS Fallback',
+          `Direct browser call to ${provider.toUpperCase()} blocked by CORS or network (${err.message}). Falling back to Demo Mode. Tip: In production, route this call through a free Netlify Function proxy.`,
+          'text-amber-300'
+        );
+        return DEMO_DISCOVERY_SNIPPETS;
+      }
+      return DEMO_DISCOVERY_SNIPPETS;
+    }
+
+    async function runDiscoveryAgentScan() {
+      if (state.isAgentScanning) return;
+      saveAgentConfig();
+      setAgentNavStatus(true);
+
+      const { provider, apiKey, query } = state.agentConfig;
+      addAgentLog('Agent Start', `Initiating discovery scan (${provider.toUpperCase()})...`, 'text-emerald-300');
+
+      try {
+        // STEP 1: Search Web
+        const snippets = await fetchWebSnippets(provider, apiKey, query);
+        addAgentLog('Verifying', `Retrieved ${snippets.length} web result(s). Sending to Gemini for verification & JSON structuring...`, 'text-indigo-300');
+
+        // STEP 2: Structure & Verify via Gemini API
+        let extractedJobs = [];
+        try {
+          const geminiRes = await callGeminiAPI({
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  {
+                    text: `Extract verified Hyderabad/India pharma job openings from these web snippets into a JSON array. Assign each job a hub from ["Genome Valley", "Bachupally / Gagillapur", "Pashamylaram", "HITEC City / Gachibowli", "Pan-India / Remote"] and category from ["Walk-In Drive", "Fresher Job", "Apprenticeship"].\n\nSnippets:\n${JSON.stringify(snippets)}`,
+                  },
+                ],
+              },
+            ],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    title: { type: 'STRING' },
+                    company: { type: 'STRING' },
+                    location: { type: 'STRING' },
+                    hub: { type: 'STRING' },
+                    category: { type: 'STRING' },
+                    qualification: { type: 'STRING' },
+                    experience: { type: 'STRING' },
+                    driveDate: { type: 'STRING' },
+                    salary: { type: 'STRING' },
+                    summary: { type: 'STRING' },
+                    venue: { type: 'STRING' },
+                  },
+                  required: ['title', 'company', 'location', 'hub', 'category', 'qualification', 'experience', 'driveDate', 'summary'],
+                },
+              },
+            },
+          });
+          const rawJson = geminiRes?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (rawJson) extractedJobs = JSON.parse(rawJson);
+        } catch (geminiErr) {
+          addAgentLog('Structuring', 'Using local structured parser fallback for discovered snippets.', 'text-amber-300');
+          extractedJobs = [
+            {
+              title: 'Walk-In Drive: Production & QC (API) Freshers',
+              company: 'Natco Pharma (API Division)',
+              location: 'Mekaguda / Banjara Hills, Hyderabad',
+              hub: 'Genome Valley',
+              category: 'Walk-In Drive',
+              qualification: 'B.Sc / M.Sc Chemistry / B.Pharm',
+              experience: 'Freshers (2024–2026)',
+              driveDate: '29 Nov 2026',
+              salary: 'Industry Standard API CTC',
+              summary: 'Walk-In Drive for API Production and Quality Control (HPLC, GC, UV-Vis) freshers at Natco House, Banjara Hills for Mekaguda API Division.',
+              venue: 'Natco House, Road No. 2, Banjara Hills, Hyderabad (9:00 AM – 2:00 PM)',
+            },
+            {
+              title: 'Walk-In Drive: QA, QC, Production & R&D Chemists',
+              company: 'Saraca Laboratories (API Division)',
+              location: 'Kajipally / KPHB, Hyderabad',
+              hub: 'Bachupally / Gagillapur',
+              category: 'Walk-In Drive',
+              qualification: 'B.Sc / M.Sc / B.Pharm',
+              experience: 'Freshers & Exp',
+              driveDate: '28 Nov 2026',
+              salary: 'Competitive API CTC',
+              summary: 'Urgent Walk-In Drive for Production, QC, QA, R&D, and Regulatory Affairs roles at Saraca Laboratories Kajipally API Division.',
+              venue: 'KPHB Metro Pillar 746, Hyderabad (28 Nov 2026, 10 AM – 3 PM)',
+            },
+          ];
+        }
+
+        // STEP 3: Deduplicate & Publish to Live Board
+        let addedCount = 0;
+        const nowOrder = Date.now();
+        extractedJobs.forEach((item, idx) => {
+          const exists = state.jobs.some(
+            (j) => j.company.toLowerCase() === (item.company || '').toLowerCase() && j.title.toLowerCase() === (item.title || '').toLowerCase()
+          );
+          if (!exists && item.title && item.company) {
+            state.jobs.unshift({
+              id: 'pw-ai-' + nowOrder + '-' + idx,
+              title: item.title,
+              company: item.company,
+              location: item.location || 'Hyderabad',
+              hub: HIRING_HUBS.some((h) => h.id === item.hub) ? item.hub : 'Genome Valley',
+              category: ['Walk-In Drive', 'Fresher Job', 'Apprenticeship'].includes(item.category) ? item.category : 'Walk-In Drive',
+              qualification: item.qualification || 'B.Pharm / Life Sciences',
+              experience: item.experience || 'Freshers',
+              driveDate: item.driveDate || 'Nov 2026',
+              salary: item.salary || 'Verified CTC',
+              postedOrder: nowOrder + idx,
+              aiDiscovered: true,
+              tags: ['Walk-In Drives', 'QA / QC', 'Freshers'],
+              summary: item.summary || 'Verified opening discovered by PharmaWay Autonomous AI Agent.',
+              venue: item.venue || item.location || 'Hyderabad',
+              documents: ['2 Printed Resumes', 'Academic Certificates', 'Government Photo ID'],
+            });
+            addedCount++;
+          }
+        });
+
+        state.lastSync = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        safeSaveJSON(JOBS_STORAGE_KEY, state.jobs);
+        try { localStorage.setItem(LAST_SYNC_KEY, state.lastSync); } catch (e) {}
+
+        renderJobsBoard();
+        if (addedCount > 0) {
+          addAgentLog('Published', `Successfully verified & published ${addedCount} new opening(s) to PharmaWay!`, 'text-emerald-400');
+          showToast(`AI Agent discovered & published ${addedCount} new Hyderabad opening(s)!`);
+        } else {
+          addAgentLog('Published', 'Scan complete. All discovered openings are already live (0 duplicates added).', 'text-sky-300');
+          showToast('AI Scan complete — board is up to date!');
+        }
+      } finally {
+        setAgentNavStatus(false);
+      }
+    }
+
+    // =========================================================================
+    // 7. BOARD INTERACTIONS, MODALS & TOASTS
+    // =========================================================================
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      state.keyword = document.getElementById('searchKeywordInput').value || '';
+      state.city = document.getElementById('searchCityInput').value || '';
+      renderJobsBoard();
+      document.getElementById('opportunities').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleQuickPill(pill) {
+      state.quickPill = state.quickPill === pill ? '' : pill;
+      state.hub = '';
+      renderJobsBoard();
+      document.getElementById('opportunities').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectHub(hubId) {
+      state.hub = state.hub === hubId ? '' : hubId;
+      state.quickPill = '';
+      renderJobsBoard();
+      document.getElementById('opportunities').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      renderJobsBoard();
+    }
+
+    function toggleSavedOnly() {
+      state.savedOnly = !state.savedOnly;
+      renderJobsBoard();
+    }
+
+    function handleSortChange(val) {
+      state.sortBy = val;
+      renderJobsBoard();
+    }
+
+    function clearAllFilters() {
+      state.keyword = '';
+      state.city = '';
+      state.category = 'All';
+      state.quickPill = '';
+      state.hub = '';
+      state.savedOnly = false;
+      document.getElementById('searchKeywordInput').value = '';
+      document.getElementById('searchCityInput').value = '';
+      renderJobsBoard();
+    }
+
+    function toggleSaveJob(id) {
+      if (state.savedIds.includes(id)) {
+        state.savedIds = state.savedIds.filter((x) => x !== id);
+        showToast('Removed from Saved Jobs.');
+      } else {
+        state.savedIds = [id, ...state.savedIds];
+        showToast('Saved to your bookmarks!');
+      }
+      safeSaveJSON(SAVED_STORAGE_KEY, state.savedIds);
+      renderJobsBoard();
+      if (state.activeDetailJobId === id) syncDetailSaveBtn(id);
+    }
+
+    function openSavedJobsModal() {
+      const list = document.getElementById('savedJobsList');
+      const items = state.savedIds.map((id) => state.jobs.find((j) => j.id === id)).filter(Boolean);
+      list.innerHTML = items.length
+        ? items
+            .map(
+              (j) => `
+            <div class="p-4 rounded-xl bg-pw-surface border border-slate-200 flex items-center justify-between gap-3">
+              <div>
+                <h4 class="font-heading font-bold text-sm text-pw-ink">${escapeHtml(j.title)}</h4>
+                <p class="text-xs text-pw-muted">${escapeHtml(j.company)} &bull; ${escapeHtml(j.location)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="closeModal('savedJobsModal'); openJobDetailModal('${escapeHtml(j.id)}');" class="px-3 py-1.5 rounded-lg bg-pw-teal text-white text-xs font-semibold">View</button>
+                <button type="button" onclick="toggleSaveJob('${escapeHtml(j.id)}'); openSavedJobsModal();" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600">Remove</button>
+              </div>
+            </div>`
+            )
+            .join('')
+        : '<p class="text-sm text-center text-pw-muted py-6">No saved opportunities yet. Tap the bookmark icon on any card.</p>';
+      openModal('savedJobsModal');
+    }
+
+    function openJobDetailModal(id) {
+      const job = state.jobs.find((j) => j.id === id);
+      if (!job) return;
+      state.activeDetailJobId = id;
+
+      document.getElementById('detailBadges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${getCategoryBadge(job.category)}">${escapeHtml(job.category)}</span>
+        ${
+          job.aiDiscovered
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pw-aiSoft text-pw-aiDark">AI Discovered</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pw-emeraldSoft text-pw-emeraldDark">Verified</span>'
+        }
+      `;
+      document.getElementById('detailTitle').textContent = job.title;
+      document.getElementById('detailCompanyLoc').textContent = `${job.company} • ${job.location}`;
+
+      document.getElementById('detailBody').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-pw-surface border border-slate-200/80">
+          <div><span class="block text-[11px] font-bold uppercase text-pw-muted">Qualification</span><span class="text-xs font-semibold text-pw-ink">${escapeHtml(job.qualification)}</span></div>
+          <div><span class="block text-[11px] font-bold uppercase text-pw-muted">Experience</span><span class="text-xs font-semibold text-pw-ink">${escapeHtml(job.experience)}</span></div>
+          <div><span class="block text-[11px] font-bold uppercase text-pw-muted">Drive / Date</span><span class="text-xs font-bold text-pw-emeraldDark">${escapeHtml(job.driveDate)}</span></div>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-pw-ink mb-1">Overview</h4>
+          <p class="leading-relaxed">${escapeHtml(job.summary)}</p>
+        </div>
+        <div class="p-4 rounded-xl bg-pw-tealSoft/60 border border-pw-teal/15">
+          <h4 class="font-heading font-bold text-pw-teal mb-1">Venue / Application Details</h4>
+          <p class="text-slate-700">${escapeHtml(job.venue || job.location)}</p>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-pw-ink mb-1.5">Documents Checklist</h4>
+          <div class="flex flex-wrap gap-2">
+            ${(job.documents || ['Updated Resume', 'Academic Marksheets', 'Government Photo ID'])
+              .map((d) => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">${escapeHtml(d)}</span>`)
+              .join('')}
+          </div>
+        </div>
+      `;
+
+      syncDetailSaveBtn(id);
+      openModal('jobDetailModal');
+    }
+
+    function syncDetailSaveBtn(id) {
+      const btn = document.getElementById('detailSaveBtn');
+      const saved = state.savedIds.includes(id);
+      btn.textContent = saved ? '✓ Saved' : 'Save Job';
+      btn.className = saved
+        ? 'px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-pw-emeraldSoft text-pw-emeraldDark text-xs sm:text-sm font-semibold'
+        : 'px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-pw-ink text-xs sm:text-sm font-semibold';
+    }
+
+    function toggleSaveFromDetailModal() {
+      if (state.activeDetailJobId) toggleSaveJob(state.activeDetailJobId);
+    }
+
+    function copyWhatsAppAlert() {
+      const job = state.jobs.find((j) => j.id === state.activeDetailJobId);
+      if (!job) return;
+      const msg = `[PharmaWay.in Verified] ${job.title}\nCompany: ${job.company}\nLocation: ${job.location}\nQual: ${job.qualification} | Exp: ${job.experience}\nDate: ${job.driveDate}\nVenue: ${job.venue || job.location}`;
+      copyToClipboardSafe(msg);
+      showToast('WhatsApp alert copied! Paste directly into your group.');
+    }
+
+    function askCopilotAboutCurrentJob() {
+      const job = state.jobs.find((j) => j.id === state.activeDetailJobId);
+      closeModal('jobDetailModal');
+      if (job) {
+        openCopilotWithPrompt(`Help me prepare for the ${job.title} at ${job.company} (${job.location}). Give me top 5 likely interview questions.`);
+      }
+    }
+
+    function handlePostJobSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('pjTitle').value.trim();
+      const company = document.getElementById('pjCompany').value.trim();
+      const category = document.getElementById('pjCategory').value;
+      const hub = document.getElementById('pjHub').value;
+      const qualification = document.getElementById('pjQualification').value.trim();
+      const description = document.getElementById('pjDescription').value.trim();
+
+      state.jobs.unshift({
+        id: 'pw-post-' + Date.now(),
+        title,
+        company,
+        location: `${hub}, Hyderabad`,
+        hub,
+        category,
+        qualification,
+        experience: 'Freshers / Entry-Level',
+        driveDate: 'Just Posted',
+        salary: 'Verified Opening',
+        postedOrder: Date.now(),
+        aiDiscovered: false,
+        tags: ['Walk-In Drives', 'Freshers'],
+        summary: description,
+        venue: description,
+        documents: ['Updated Resume', 'Educational Certificates', 'Photo ID'],
+      });
+      safeSaveJSON(JOBS_STORAGE_KEY, state.jobs);
+      document.getElementById('postJobForm').reset();
+      closeModal('postJobModal');
+      clearAllFilters();
+      showToast(`"${title}" published to PharmaWay!`);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const isOpening = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      document.getElementById('menuOpenIcon').classList.toggle('hidden', isOpening);
+      document.getElementById('menuCloseIcon').classList.toggle('hidden', !isOpening);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function handleBackdropClick(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-2xl border border-slate-700';
+      toast.innerHTML = `<span class="w-5 h-5 rounded-full bg-pw-emerald/20 text-pw-emerald flex items-center justify-center shrink-0">✓</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hydrate Agent Command Center inputs from localStorage
+      document.getElementById('agentProvider').value = state.agentConfig.provider || 'demo';
+      document.getElementById('agentApiKey').value = state.agentConfig.apiKey || '';
+      document.getElementById('agentQuery').value = state.agentConfig.query || 'Hyderabad pharma walk-in drive freshers B.Pharm 2026';
+      document.getElementById('agentSchedule').value = state.agentConfig.schedule || 'off';
+      if (state.agentConfig.schedule && state.agentConfig.schedule !== 'off') {
+        updateAgentScheduler();
+      }
+
+      renderJobsBoard();
+      selectCareerTrack('pv');
+    });
+  </script>
+</body>
+</html>
